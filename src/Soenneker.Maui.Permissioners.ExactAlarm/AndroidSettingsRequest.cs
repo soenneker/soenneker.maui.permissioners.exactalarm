@@ -10,20 +10,7 @@ namespace Soenneker.Maui.Permissioners.ExactAlarm;
 
 internal static class AndroidSettingsRequest
 {
-    private static readonly AsyncSemaphore _gate = new(1);
-
-    internal static async Task<bool> Run(Func<Task<bool>> request, CancellationToken cancellationToken)
-    {
-        SemaphoreLease lease = await _gate.Acquire(cancellationToken).ConfigureAwait(false);
-        try
-        {
-            return await request().ConfigureAwait(false);
-        }
-        finally
-        {
-            lease.Dispose();
-        }
-    }
+    internal static readonly AsyncSemaphore Gate = new(1);
 
     internal static async Task<bool> Open(Intent intent, CancellationToken cancellationToken)
     {
